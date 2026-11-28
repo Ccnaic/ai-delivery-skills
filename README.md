@@ -131,7 +131,19 @@ cd ai-delivery-skills
 
 **装完必须新开一个会话**——技能清单是会话启动时生成的，中途安装不会热加载。
 
-> 实测：这个环境**只扫描用户级** `~/.workbuddy/skills/`。项目级的 `.workbuddy/skills/` 放几天都不会被加载。
+> **扫描规则因环境而异，两处都装最稳。**
+>
+> 有的环境只认用户级 `~/.workbuddy/skills/`；有的环境会扫描项目级 `.workbuddy/skills/`，而且**同名时项目级遮蔽用户级**。遇到后者又只装了用户级，就会静默读到项目里那份旧版本——不报错，技能清单上也看不出新旧（两边 frontmatter 可能一模一样，内容却差一版）。
+>
+> `--to` 可以重复，一次把两处都同步掉：
+>
+> ```bash
+> ./sync.sh \
+>   --to "$HOME/.workbuddy/skills" \
+>   --to "/path/to/your/project/.workbuddy/skills"
+> ```
+>
+> 不确定属于哪种环境？两处都同步之后新开一个会话，看技能清单里那几个 skill 挂在哪个目录下——那就是实际生效的那份。
 
 ### Claude Code / opencode / 其他
 
